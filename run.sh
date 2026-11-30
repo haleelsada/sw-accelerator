@@ -6,9 +6,12 @@ N=${2:-1000}
 P=${3:-8}
 
 if [ "$MODE" = "baseline" ]; then
-    echo "Running baseline python implementation"
-    python3 baseline/sw_baseline.py $N $P
-    # python3 baseline/run.py $N $P
+    echo "Running baseline C implementation"
+    if [ ! -x baseline/sw_baseline ]; then
+        echo "Baseline binary not found. Run make first."
+        exit 1
+    fi
+    baseline/sw_baseline "$N"
 
 elif [ "$MODE" = "optimized" ]; then
     # echo "Running optimized binary"

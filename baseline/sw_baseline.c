@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <omp.h>
 
 #define MAX(A,B) ((A) > (B) ? (A) : (B))
 #define MATCH     2
@@ -53,11 +54,11 @@ int main(int argc, char **argv) {
     generate_sequence(seq1, N);
     generate_sequence(seq2, N);
 
-    clock_t start = clock();
+    double start = omp_get_wtime();
     int score = smith_waterman(seq1, seq2, N, N);
-    clock_t end = clock();
+    double end = omp_get_wtime();
 
-    double elapsed = (double)(end - start) / CLOCKS_PER_SEC;
+    double elapsed = end - start;
     printf("Sequence length: %d\n", N);
     printf("Smith-Waterman score: %d\n", score);
     printf("Execution time: %.6f seconds\n", elapsed);
